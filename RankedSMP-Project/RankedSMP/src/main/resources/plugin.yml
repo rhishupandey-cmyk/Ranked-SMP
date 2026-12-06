@@ -1,0 +1,27 @@
+name: RankedSMP
+version: 1.0.0
+main: com.ranked.smp.RankedSMPPlugin
+api-version: "1.21"
+description: Ranked SMP plugin for Paper 1.21.11
+
+commands:
+  start:
+    description: Starts the Bound SMP S2 countdown, border expansion, and grace period
+    usage: /start
+    permission: rankedsmp.admin
+  rewind:
+    description: Rewinds ranks, grace period, or game state if an issue happens
+    usage: /rewind [ranks|all]
+    permission: rankedsmp.admin
+  rank:
+    description: Shows your current rank
+    usage: /rank
+    permission: rankedsmp.rank
+
+permissions:
+  rankedsmp.admin:
+    description: Operator-only access to start and rewind commands
+    default: op
+  rankedsmp.rank:
+    description: Allows players to check their own rank
+    default: true
