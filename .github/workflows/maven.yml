@@ -4,7 +4,8 @@ name: Build RankedSMP JAR
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
   build:
@@ -18,14 +19,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: '21'
-          distribution: 'temurin'
+          distribution: temurin
           cache: maven
 
       - name: Build with Maven
-        path: RankedSMP-Project/RankedSMP/target/*.jar
+        run: mvn -B clean package -f RankedSMP-Project/RankedSMP/pom.xml
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: RankedSMP-JAR
-          path: RankedSMP_Project/RankedSMP/target/*.jar
+          path: RankedSMP-Project/RankedSMP/target/*.jar
