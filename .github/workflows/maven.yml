@@ -1,32 +1,37 @@
+package com.ranked.smp;
 
-name: Build RankedSMP JAR
+import org.bukkit.plugin.java.JavaPlugin;
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+public class RankedSMPPlugin extends JavaPlugin {
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+    private GameManager gameManager;
 
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+    @Override
+    public void onEnable() {
+        this.gameManager = new GameManager(this);
+        this.gameManager.loadState();
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: temurin
-          cache: maven
+        CommandHandler commandHandler = new CommandHandler(this.gameManager);
+        if (getCommand("start") != null) {
+            getCommand("start").setExecutor(commandHandler);
+        }
+        if (getCommand("rewind") != null) {
+            getCommand("rewind").setExecutor(commandHandler);
+        }
+        if (getCommand("rank") != null) {
+            getCommand("rank").setExecutor(commandHandler);
+        }
 
-      - name: Build with Maven
-        run: mvn -B clean package -f RankedSMP-Project/RankedSMP/pom.xml
+        getServer().getPluginManager().registerEvents(new CombatListener(this.gameManager), this);
+        getLogger().info("RankedSMP enabled.");
+    }
 
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: RankedSMP-JAR
-          path: RankedSMP-Project/RankedSMP/target/*.jar
+    @Override
+    public void onDisable() {
+        if (this.gameManager != null) {
+            this.gameManager.cancelTasks();
+            this.gameManager.saveState();
+        }
+        getLogger().info("RankedSMP disabled.");
+    }
+}
