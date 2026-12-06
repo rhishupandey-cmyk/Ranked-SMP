@@ -1,9 +1,10 @@
+
 name: Build RankedSMP JAR
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
@@ -21,10 +22,10 @@ jobs:
           cache: maven
 
       - name: Build with Maven
-        run: mvn -B clean package -f RankedSMP-Project/pom.xml
+        run: mvn -B clean package -f RankedSMP_Project/RankedSMP/pom.xml
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: RankedSMP-JAR
-          path: RankedSMP-Project/target/*.jar
+          path: RankedSMP_Project/RankedSMP/target/*.jar
